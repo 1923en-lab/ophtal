@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Открытие офтальмологии</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный рабочий штаб, ясный и деловой
+   IDEA: таблица проверки зрения — чем ближе к запуску, тем чётче строки
+   PICTURE: таблица Сивцева, резкость строк = готовность по дорожной карте
+   COLOUR and TYPE: белый, глубокий синий #0b2a4a, красный дуохром #d6332b; Manrope
+   LAYOUT: шапка с таблицей, миссия/цель, страхи→ответы, карта, законы, чек-лист */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1724);--ink:light-dark(#0b1a2a,#e8eef5);--deep:light-dark(#0b2a4a,#12324f);--soft:light-dark(#eef3f8,#132638);--line:light-dark(#d5dee8,#24384c);--red:#d6332b;--mute:light-dark(#516070,#9fb0c2);--ok:light-dark(#1f6f4a,#5fc493)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;text-wrap:balance;font-weight:800}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 20px;max-width:68ch}
+button,input,textarea{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[contenteditable]{border-radius:6px;padding:2px 4px;margin:-2px -4px}[contenteditable]:hover{background:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .sub{color:#c6d4e3}
+.meter{display:flex;gap:18px;align-items:baseline;margin:22px 0 8px}
+.meter b{font-size:clamp(44px,7vw,72px);line-height:1;font-weight:800}
+.bar{height:10px;background:#ffffff26;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);transition:width .6s}
+.chart{background:#fff;color:#111;border-radius:14px;padding:22px 18px 14px;box-shadow:0 18px 40px #0006;text-align:center;font-weight:700}
+.chart div{letter-spacing:.35em;line-height:1.25;transition:filter .6s,opacity .6s;white-space:nowrap}
+.chart small{display:block;font-size:13px;color:#555;font-weight:600;margin-top:10px;letter-spacing:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tools button{background:transparent;color:#fff;border-color:#ffffff55}
+.note{font-size:13px;color:#a9bccf;margin-top:10px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Открытие офтальмологии</h1>
+    <p class="sub">Детский и семейный кабинет офтальмолога на базе ZHULDYZ STOM. Бюджет 10 млн ₸ из кредита по программе ДАМУ, деньги — до конца декабря 2026. Открытие полного приёма — март 2027.</p>
+    <div class="meter"><b id="pct">0%</b><span>готовность по дорожной карте</span></div>
+    <div class="bar"><i id="barI" style="width:0"></i></div>
+    <div class="tools"><button id="copyBtn">Скопировать всё текстом</button><button id="resetBtn">Вернуть исходный черновик</button></div>
+    <p class="note">Все пункты можно править прямо на странице. Изменения сохраняются только в этом браузере.</p>
+  </div>
+  <div class="chart" aria-label="Таблица проверки зрения: чем выше готовность, тем больше строк видно чётко" id="chart"></div>
+</div></header>
+
+<style>
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card.v{background:var(--deep);color:#fff;border-color:var(--deep)}.card.v h3{color:#a9bccf}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 8px;font-size:15px;color:var(--mute);font-weight:700}
+.card p{margin:0;font-size:20px;font-weight:600;line-height:1.35}
+@media(max-width:900px){.mg{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap mg">
+  <div class="card v"><h3>Видение — каким кабинет станет через 5 лет</h3><p contenteditable id="vision"></p></div>
+  <div class="card"><h3>Миссия — зачем это людям</h3><p contenteditable id="mission"></p></div>
+  <div class="card"><h3>Цель — что и к какому сроку</h3><p contenteditable id="goal"></p></div>
+</div></section>
+
+<style>
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.kpi div{border-top:4px solid var(--deep);padding-top:10px}.kpi div.r{border-color:var(--red)}
+.kpi b{display:block;font-size:clamp(26px,3.4vw,36px);line-height:1.1;white-space:nowrap}.kpi span{color:var(--mute);font-size:14px}
+.scen{display:grid;gap:8px;margin-top:22px}
+.sc{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:12px;align-items:center}
+.sc .t{height:26px;background:var(--soft);border-radius:6px;position:relative;overflow:hidden}
+.sc .t i{position:absolute;top:0;bottom:0;border-radius:6px}
+.sc em{font-style:normal;text-align:right;white-space:nowrap;font-weight:700}
+@media(max-width:800px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.sc{grid-template-columns:minmax(0,1fr) auto}.sc .t{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Деньги: окупаемость около 27 месяцев при 3 приёмах в день</h2>
+  <p class="sub">Цифры из презентации «Кабинет офтальмолога: рынок и прайс» (октябрь 2026). Безубыточность — от 2 приёмов в день.</p>
+  <div class="kpi">
+    <div><b>10 млн ₸</b><span>кредит ДАМУ на оборудование, до конца декабря</span></div>
+    <div><b>12 000 ₸</b><span>приём за час, рынок 10–13 тыс.</span></div>
+    <div><b>430 тыс. ₸</b><span>в месяц на врача; медсестра — с 4 приёмов в день</span></div>
+    <div class="r"><b>3 в день</b><span>главная цифра, по ней судим о кабинете</span></div>
+  </div>
+  <div class="scen">
+    <div class="sc"><strong>Позитивный</strong><div class="t"><i style="left:0;width:36%;background:var(--ok)"></i></div><em>13 мес.</em></div>
+    <div class="sc"><strong>Реальный</strong><div class="t"><i style="left:0;width:75%;background:var(--red)"></i></div><em>27 мес.</em></div>
+    <div class="sc"><strong>Негативный</strong><div class="t"><i style="left:0;width:100%;background:var(--mute);opacity:.5"></i></div><em>не окупается</em></div>
+  </div>
+  <p class="sub" style="margin-top:12px;font-size:14px">Позитивный: 3→5 приёмов за 4 мес., курсы у 20%. Реальный: 2→3 за 6 мес., курсы у 15%, первый год — выручка 11,6 млн, прибыль 4,2 млн. Негативный: 1 приём в день, убыток 2 млн за первый год. Полоса — срок окупаемости из 36 месяцев. Платежи по кредиту в этот расчёт не входят.</p>
+</div></section>
+
+<style>
+.eq td:nth-child(3){text-align:right;white-space:nowrap}.eq .bad{color:var(--red);font-weight:700}.eq .q{color:var(--mute)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.sum div{background:var(--soft);border-radius:12px;padding:14px}.sum b{display:block;font-size:24px;white-space:nowrap}
+@media(max-width:700px){.sum{grid-template-columns:1fr}}
+</style>
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2>Оборудование: КП на 10,37 млн ₸ нужно проверить до оплаты</h2>
+  <p class="sub">КП ИП «MT Med-Tech» (Алматы) № 16 от 01.10.2026. Доставка — за наш счёт. Цены двухмесячной давности, их нужно подтвердить.</p>
+  <table class="laws stack eq"><thead><tr><th>Позиция</th><th>Состояние</th><th>Цена, ₸</th><th>Что проверить</th></tr></thead><tbody>
+    <tr><td>Набор пробных линз ARLAN</td><td>новый, в наличии</td><td>500 000</td><td class="q">РУ в РК</td></tr>
+    <tr><td>Прямой офтальмоскоп YZ11D</td><td>в наличии</td><td>300 000</td><td class="q">РУ в РК</td></tr>
+    <tr><td>Авторефкератометр Potec PRK-6000</td><td>б/у, в наличии</td><td>2 500 000</td><td class="bad">Дубль с RK-160? Нужен один аппарат</td></tr>
+    <tr><td>Авторефрактокератометр RK-160</td><td>под заказ, 15 дней</td><td>2 500 000</td><td class="bad">Дубль с Potec? Выбрать один</td></tr>
+    <tr><td>Щелевая лампа BL-88</td><td>новая, под заказ, 15 дней</td><td>1 200 000</td><td class="q">РУ; приборный стол</td></tr>
+    <tr><td>Электрический столик × 2</td><td>в наличии</td><td>300 000</td><td class="q">Подходит ли как приборный стол (тогда минус 115 тыс. из докупки)</td></tr>
+    <tr><td>Проектор знаков HUVITZ HCP-7000</td><td>б/у, в наличии</td><td>1 200 000</td><td class="q">Есть ли картинки для малышей; гарантия</td></tr>
+    <tr><td>Непрямой офтальмоскоп KHP</td><td>под заказ, без РУ</td><td>1 700 000</td><td class="bad">Без регистрации в РК использовать нельзя: требовать РУ или другую модель</td></tr>
+    <tr><td>Скиаскопическая линейка</td><td>б/у, в наличии</td><td>170 000</td><td class="q">Для малышей нужен ещё ретиноскоп</td></tr>
+  </tbody></table>
+  <div class="sum">
+    <div><span>КП + докупка ≈ 1,17 млн</span><b>11,5 млн ₸</b><span>больше бюджета на 1,5 млн</span></div>
+    <div><span>Если авторефрактометр один</span><b>9,0 млн ₸</b><span>укладываемся, остаётся около 1 млн</span></div>
+    <div><span>Докупка из презентации</span><b>1,17 млн ₸</b><span>ретиноскоп 600, призмы 180, линзы 90D/20D 229, стол 115, мелочи 50 тыс.</span></div>
+  </div>
+</div></section>
+
+<style>
+.fears{display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 44px;gap:10px;align-items:start;border-top:1px solid var(--line);padding-top:10px}
+.fr .f{color:var(--red);font-weight:600}.fr .ar{color:var(--mute);text-align:center;padding-top:2px}
+.hd{font-size:13px;color:var(--mute);font-weight:700}
+.x{border:0;background:none;color:var(--mute);font-size:20px;padding:0;min-height:32px}
+.add{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.add input{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+@media(max-width:600px){.fr{grid-template-columns:minmax(0,1fr) 36px}.fr .ar{display:none}.fr .a{grid-column:1}.fr .x{grid-row:1;grid-column:2}.hdrow{display:none!important}}
+</style>
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2>Страхи и мой ответ на каждый</h2>
+  <p class="sub">Страх, который записан и к которому есть конкретное действие, становится задачей. Это черновик: замените на свои формулировки.</p>
+  <div class="fr hdrow" style="border:0"><span class="hd">Чего боюсь</span><span></span><span class="hd">Что делаю, чтобы это не случилось</span><span></span></div>
+  <div class="fears" id="fears"></div>
+  <div class="add"><input id="fIn" placeholder="Новый страх…"><input id="aIn" placeholder="Мой ответ…"><button id="fAdd">Добавить</button></div>
+</div></section>
+
+<style>
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.col h2{font-size:22px}.col ul{list-style:none;margin:0;padding:0}
+.col li{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:6px;border-top:1px solid var(--line);padding:9px 0}
+.col.op h2{color:var(--ok)}.col.li h2{color:var(--red)}
+@media(max-width:900px){.tri{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap tri">
+  <div class="col op"><h2>Возможности</h2><ul id="opps"></ul><div class="add"><input id="oIn" placeholder="Добавить…"><button data-add="opps">+</button></div></div>
+  <div class="col li"><h2>Ограничения</h2><ul id="limits"></ul><div class="add"><input id="lIn" placeholder="Добавить…"><button data-add="limits">+</button></div></div>
+  <div class="col"><h2>Действия на этой неделе</h2><ul id="acts"></ul><div class="add"><input id="tIn" placeholder="Добавить…"><button data-add="acts">+</button></div></div>
+</div></section>
+
+<style>
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ph{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ph h3{margin:0;font-size:18px}.ph .when{color:var(--mute);font-size:13px;font-weight:700}
+.ph .pb{height:6px;background:var(--soft);border-radius:4px;margin:10px 0 6px;overflow:hidden}.ph .pb i{display:block;height:100%;background:var(--deep)}
+.ck{display:grid;grid-template-columns:28px minmax(0,1fr) 32px;gap:6px;align-items:start;padding:6px 0;border-top:1px solid var(--line)}
+.ck input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--red)}.ck.done span{color:var(--mute);text-decoration:line-through}
+@media(max-width:1000px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.road{grid-template-columns:1fr}}
+</style>
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2>Дорожная карта</h2>
+  <p class="sub">От денег в конце декабря до 3 приёмов в день к июню. Отмечайте пункты — таблица в шапке становится чётче.</p>
+  <div class="road" id="road"></div>
+</div></section>
+
+<style>
+.laws{width:100%;border-collapse:collapse}.laws th,.laws td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.laws th{font-size:13px;color:var(--mute)}.laws a{color:inherit;text-decoration-color:var(--red)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:var(--soft);white-space:nowrap}
+.warn{border-left:4px solid var(--red);padding:8px 14px;margin-top:16px;background:var(--soft);border-radius:0 10px 10px 0}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Законы и требования РК</h2>
+  <p class="sub">Основа, которую нужно прочитать до вложений. Проверено по открытым источникам на декабрь 2026; перед подачей документов сверьтесь с юристом и департаментом КМФК по ВКО.</p>
+  <table class="laws stack"><thead><tr><th>Документ</th><th>Что в нём важно для нас</th><th>Статус</th></tr></thead><tbody>
+    <tr><td><a href="https://prg.kz/m/amp/document/32340719">Стандарт организации офтальмологической помощи (приказ МЗ РК № 168 от 29.11.2023)</a></td><td>Какие подразделения, кадры и порядок помощи положены офтальмологии. Отсюда список кабинетов и врачей.</td><td><span class="tag">действует, правки на 01.01.2026</span></td></tr>
+    <tr><td><a href="https://zakon.uchet.kz/rus/docs/V2600038711">Квалификационные требования к медицинской деятельности (ҚР ДСМ-148/2020, ред. приказа № 48 от 08.05.2026)</a></td><td>Что проверяют при лицензии: помещение, оборудование, специалисты с сертификатами, цифровые системы.</td><td><span class="tag">новая редакция с июля 2026</span></td></tr>
+    <tr><td><a href="https://www.gov.kz/services/3764">Лицензия на медицинскую деятельность (e-license)</a></td><td>Подача онлайн с ЭЦП. Если открываем при ZHULDYZ STOM — добавляем подвид в приложение к лицензии; если новое юрлицо — новая лицензия.</td><td><span class="tag">через портал</span></td></tr>
+    <tr><td><a href="https://adilet.zan.kz/rus/docs/V2000021080">Санитарные правила для объектов здравоохранения (ҚР ДСМ-96/2020)</a></td><td>Требования к помещению, вентиляции, освещению, отходам, стерилизации. Смотреть до аренды или ремонта.</td><td><span class="tag">действует</span></td></tr>
+    <tr><td>Кодекс «О здоровье народа и системе здравоохранения» (2020)</td><td>Общие правила: права пациентов, медицинская документация, ответственность.</td><td><span class="tag">действует</span></td></tr>
+    <tr><td>Регистрация медизделий в РК</td><td>Покупать только оборудование и линзы, зарегистрированные в РК, с документами и поверкой.</td><td><span class="tag">проверять у поставщика</span></td></tr>
+  </tbody></table>
+  <div class="warn">Минздрав выносил на обсуждение проект: с 1 января 2027 года новым организациям выдавать лицензию на 5 лет вместо бессрочной, сбор 10 МРП. На февраль 2026 это был проект — уточнить, принят ли он, особенно если открывается новое юрлицо.</div>
+</div></section>
+
+<style>.cons{columns:2 320px;column-gap:28px}.cons .ck{break-inside:avoid}</style>
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2>Что учесть</h2>
+  <p class="sub">Вопросы, на которые нужен ответ до первых денег.</p>
+  <div class="cons" id="cons"></div>
+  <div class="add"><input id="cIn" placeholder="Добавить вопрос…"><button id="cAdd">Добавить</button></div>
+</div></section>
+
+<script>
+{
+const DEF={
+vision:"Сеть центров здоровья глаз в Усть-Каменогорске и других городах Казахстана. Семьи с детства берегут зрение: регулярные проверки, профилактика, лечение без операций и полная диагностика, включая ОКТ, — рядом с домом.",
+mission:"Чтобы дети Усть-Каменогорска проверяли и лечили зрение после школы, рядом с домом и без поездок в Астану.",
+goal:"Март 2027 — открыть полный приём. К июню 2027 — 3 приёма в день. Окупить 10 млн ₸ примерно за 27 месяцев.",
+fears:[
+["Кредит надо платить раньше, чем кабинет выйдет в плюс","Уточнить у банка отсрочку по основному долгу; держать резерв на платежи за 6 месяцев отдельно от денег на оборудование"],
+["Деньги ДАМУ задержатся","До поступления закрыть всё бесплатное: КП, регистрация оборудования, врач, лицензия, SMM. Сроки сдвигаются, но не стопорятся"],
+["Куплю не то или переплачу","Выбрать один авторефрактометр, требовать РУ на каждую позицию, гарантию на б/у, 2–3 КП для сравнения"],
+["Один врач — уйдёт или заболеет, и кабинет встанет","Договор с понятной мотивацией; заранее найти второго врача на подмену; курсы может вести медсестра под контролем врача"],
+["Не будет пациентов — негативный сценарий, 1 приём в день","Сначала свои каналы: база стоматологии, аптеки, педиатры. Точка «стоп»: если к 3-му месяцу меньше 2 приёмов в день — меняем план"],
+["Конкуренты: Astana Vision снизит цены, бесплатный приём по ОСМС","Не воюем ценой: выигрываем приёмом до 18:00, часом на ребёнка и курсами на Амблиокоре"],
+["Нет имени и отзывов","Блог врача с первого дня, отзывы в 2ГИС с письменного согласия, знакомый бренд стоматологии"],
+["Всё рухнет и вложения пропадут","Лимит — 10 млн, без докредитования. Пошаговый запуск, каждый понедельник — цифры"]],
+opps:["Вечерний спрос: после 15:00 из шести клиник принимает только DiVera","Амблиокора у конкурентов не нашли","Синоптофор и Амблиокор уже есть","Без аренды: помещение, ресепшн и бренд — ZHULDYZ STOM","База семей стоматологии и аптеки — две трети пациентов","Школы и сады: скрининг и лекции для родителей","Оптики без врача: взаимные направления","Курсы на весенних каникулах"],
+limits:["Бюджет 10 млн: по КП с докупкой выходит 11,5","Один врач — нет замены","Нет ОКТ и сложной диагностики","Новые требования к МИС для лицензии","Мои поездки в феврале–марте: на эти недели нужен ответственный","Платежи по кредиту начнутся до выхода в плюс"],
+acts:["Попросить у MT Med-Tech РУ на каждую позицию и актуальные цены","Решить: Potec б/у или RK-160 новый","Узнать в банке график платежей и льготный период по ДАМУ","Проверить, есть ли в лицензии ZHULDYZ STOM офтальмология"],
+road:[
+["Уже сделано","Октябрь–ноябрь 2026",[["Анализ рынка и обзвон клиник",1],["Прайс и курсы лечения",1],["Маркетинговый план и SMM",1],["Синоптофор и Амблиокор в наличии",1],["Кредит ДАМУ одобрен, ждём деньги",0]]],
+["Пока ждём деньги","Декабрь 2026",[["РУ и актуальные цены по КП",0],["Выбрать один авторефрактометр, заменить офтальмоскоп без РУ",0],["Решить по тонометру: Маклаков вместо контактного",0],["Договор с врачом и план подмены",0],["Проверить лицензию МЦ: подвид «офтальмология»",0],["Банк: график платежей, целевое использование, какие документы нужны",0]]],
+["Покупка","Конец декабря — январь",[["Оплатить по договору, сохранить все платёжки для отчёта по кредиту",0],["Заказ (под заказ — 15 дней) и докупка 1,17 млн",0],["Доставка из Алматы",0]]],
+["Монтаж и лицензия","Январь — февраль",[["Монтаж, поверка, приборный стол",0],["Тестовые приёмы на сотрудниках",0],["Документы и заявка на e-license (13 рабочих дней)",0],["МИС: поле «канал», промокоды",0]]],
+["Подготовка запуска","Февраль",[["Профиль врача, шапка, WhatsApp-запись",0],["Съёмка первых 6–7 Reels",0],["Обучение администраторов и фармацевтов, скрипты",0],["Карточки 2ГИС и Яндекс Карт с ценами",0],["Договориться с 2–3 оптиками",0]]],
+["Открытие и первые 100 дней","Март — июнь 2027",[["3 недели: курсы и предзапись «Открытие» 9 900 ₸",0],["Открытие полного приёма, день открытых дверей",0],["Каждый понедельник: цифры по 6 шагам пути клиента",0],["Развивающие центры и мамские блогеры",0],["3 приёма в день",0],["При 4 приёмах в день — нанять медсестру",0]]]],
+cons:["Целевое использование кредита: что можно и нельзя покупать на эти деньги","Есть ли льготный период и с какого месяца платить","Доставка из Алматы за наш счёт — заложить в бюджет","Гарантия и сервис на б/у аппараты: кто чинит в Усть-Каменогорске","Цены КП от 1 октября: подтвердить, что не выросли","Резерв на первые месяцы, пока поток растёт","Перенести даты маркетингового плана с октября на март: акции, контент, дедлайны SMM","Сезон: весенние каникулы — курсы; август — проверка перед школой","Письменное согласие родителей на фото, видео и отзывы","Тексты акций и прайса — и на казахском","Справки и профосмотры — какие требования","Кто отвечает за кабинет, пока меня нет"]
+};
+const K="oftalm-dash-v2";
+let S;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S)S=fresh();
+if(S.vision==null||S.vision==="Главный детский центр зрения в Восточном Казахстане: каждая семья знает, куда идти, если ребёнок щурится. Несколько врачей, полная диагностика, включая ОКТ, лечение без операций — и не нужно ехать в Астану.")S.vision=DEF.vision;
+function fresh(){return{vision:DEF.vision,mission:DEF.mission,goal:DEF.goal,fears:DEF.fears.map(([f,a])=>({f,a})),opps:[...DEF.opps],limits:[...DEF.limits],acts:[...DEF.acts],road:DEF.road.map(([t,w,it])=>({t,w,it:it.map(([x,d])=>({x,d:!!d}))})),cons:DEF.cons.map(x=>({x,d:false}))}}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const ROWS=["Ш Б","М Н К","Ы М Б Ш","Б Ы Н К М","И Н Ш М К","Н Ш Ы И К Б","Ш И Н Б К Ы","К Н Ш М Ы Б И","Б К Ш М И Ы Н Ш"];
+const SIZES=[48,38,31,26,22,19,16,14,12];
+
+function render(){
+  $("vision").textContent=S.vision;$("mission").textContent=S.mission;$("goal").textContent=S.goal;
+  $("fears").innerHTML=S.fears.map((r,i)=>`<div class="fr"><span class="f" contenteditable data-k="fears" data-i="${i}" data-p="f">${esc(r.f)}</span><span class="ar">→</span><span class="a" contenteditable data-k="fears" data-i="${i}" data-p="a">${esc(r.a)}</span><button class="x" aria-label="Удалить" data-del="fears" data-i="${i}">×</button></div>`).join("");
+  for(const k of["opps","limits","acts"])$(k).innerHTML=S[k].map((t,i)=>`<li><span contenteditable data-k="${k}" data-i="${i}">${esc(t)}</span><button class="x" aria-label="Удалить" data-del="${k}" data-i="${i}">×</button></li>`).join("");
+  $("road").innerHTML=S.road.map((p,pi)=>{const d=p.it.filter(x=>x.d).length;return`<div class="ph"><span class="when">${esc(p.w)}</span><h3>${esc(p.t)}</h3><div class="pb"><i style="width:${p.it.length?d/p.it.length*100:0}%"></i></div>${p.it.map((x,i)=>ck(x,`r-${pi}-${i}`,`data-r="${pi}" data-i="${i}"`)).join("")}<div class="add"><input placeholder="Шаг…" data-rin="${pi}"><button data-radd="${pi}">+</button></div></div>`}).join("");
+  $("cons").innerHTML=S.cons.map((x,i)=>ck(x,`c-${i}`,`data-c="${i}"`)).join("");
+  progress();
+}
+function ck(x,id,attr){return`<div class="ck${x.d?" done":""}"><input type="checkbox" id="${id}" ${attr} ${x.d?"checked":""} aria-label="Готово"><span contenteditable ${attr}>${esc(x.x)}</span><button class="x" aria-label="Удалить" ${attr} data-rm>×</button></div>`}
+function progress(){
+  const all=S.road.flatMap(p=>p.it),d=all.filter(x=>x.d).length,f=all.length?d/all.length:0;
+  $("pct").textContent=Math.round(f*100)+"%";$("barI").style.width=f*100+"%";
+  const sharp=Math.round(f*ROWS.length);
+  $("chart").innerHTML=ROWS.map((r,i)=>`<div style="font-size:${SIZES[i]}px;filter:blur(${i<Math.max(sharp,1)?0:Math.min(6,1.5+(i-sharp)*0.7)}px);opacity:${i<Math.max(sharp,1)?1:.75}">${r}</div>`).join("")+`<small>Чётких строк: ${Math.max(sharp,1)} из ${ROWS.length} · острота проекта ${(Math.max(sharp,1)/10).toFixed(1)}</small>`;
+}
+document.addEventListener("input",e=>{
+  const t=e.target;if(!t.isContentEditable)return;const v=t.textContent.trim();
+  if(t.id==="mission"||t.id==="goal"||t.id==="vision")S[t.id]=v;
+  else if(t.dataset.k==="fears")S.fears[+t.dataset.i][t.dataset.p]=v;
+  else if(t.dataset.k)S[t.dataset.k][+t.dataset.i]=v;
+  else if(t.dataset.r!=null)S.road[+t.dataset.r].it[+t.dataset.i].x=v;
+  else if(t.dataset.c!=null)S.cons[+t.dataset.c].x=v;
+  save();
+});
+document.addEventListener("change",e=>{
+  const t=e.target;if(t.type!=="checkbox")return;
+  if(t.dataset.r!=null)S.road[+t.dataset.r].it[+t.dataset.i].d=t.checked;else S.cons[+t.dataset.c].d=t.checked;
+  save();render();const n=$(t.id);if(n)n.focus();
+});
+function addTo(k,inp){const v=inp.value.trim();if(!v)return;S[k].push(v);inp.value="";save();render()}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const ds=b.dataset;
+  if(ds.del){S[ds.del].splice(+ds.i,1)}
+  else if(ds.rm!=null){if(ds.r!=null)S.road[+ds.r].it.splice(+ds.i,1);else S.cons.splice(+ds.c,1)}
+  else if(ds.add){addTo(ds.add,b.previousElementSibling);return}
+  else if(ds.radd!=null){const inp=b.previousElementSibling,v=inp.value.trim();if(!v)return;S.road[+ds.radd].it.push({x:v,d:false})}
+  else if(b.id==="fAdd"){const f=$("fIn").value.trim();if(!f)return;S.fears.push({f,a:$("aIn").value.trim()||"…"});$("fIn").value=$("aIn").value=""}
+  else if(b.id==="cAdd"){const v=$("cIn").value.trim();if(!v)return;S.cons.push({x:v,d:false});$("cIn").value=""}
+  else if(b.id==="resetBtn"){if(b.dataset.sure){S=fresh();b.textContent="Вернуть исходный черновик";delete b.dataset.sure}else{b.dataset.sure=1;b.textContent="Точно? Нажмите ещё раз";return}}
+  else if(b.id==="copyBtn"){copyAll(b);return}
+  else return;
+  save();render();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){const b=e.target.parentElement.querySelector("button");if(b)b.click()}});
+function copyAll(b){
+  const L=["ОТКРЫТИЕ ОФТАЛЬМОЛОГИИ","Видение: "+S.vision,"Миссия: "+S.mission,"Цель: "+S.goal,"","СТРАХИ → ОТВЕТ",...S.fears.map(r=>"• "+r.f+" → "+r.a),"","ВОЗМОЖНОСТИ",...S.opps.map(x=>"• "+x),"","ОГРАНИЧЕНИЯ",...S.limits.map(x=>"• "+x),"","ДЕЙСТВИЯ",...S.acts.map(x=>"• "+x),"","ДОРОЖНАЯ КАРТА",...S.road.flatMap(p=>[p.t+" ("+p.w+")",...p.it.map(x=>(x.d?"  [x] ":"  [ ] ")+x.x)]),"","ЧТО УЧЕСТЬ",...S.cons.map(x=>(x.d?"[x] ":"[ ] ")+x.x)];
+  navigator.clipboard.writeText(L.join("\n")).then(()=>{b.textContent="Скопировано"},()=>{b.textContent="Не удалось скопировать"});
+  setTimeout(()=>b.textContent="Скопировать всё текстом",2000);
+}
+render();
+}
+</script>
+</body>
+</html>
