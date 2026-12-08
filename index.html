@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Открытие офтальмологии</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Amiri&display=swap" rel="stylesheet">
 <style>
 /* VOICE: спокойный рабочий штаб, ясный и деловой
    IDEA: таблица проверки зрения — чем ближе к запуску, тем чётче строки
@@ -54,6 +54,19 @@ button:focus-visible,input:focus-visible,[contenteditable]:focus-visible{outline
   </div>
   <div class="chart" aria-label="Таблица проверки зрения: чем выше готовность, тем больше строк видно чётко" id="chart"></div>
 </div></header>
+
+<style>
+.dua{text-align:center;background:var(--soft);border-bottom:1px solid var(--line)}
+.dua .ar{font:clamp(26px,4vw,36px)/1.6 Amiri,serif;margin:0 0 6px}
+.dua .tr{font-style:italic;color:var(--mute);margin:0 0 6px}
+.dua .ru{font-size:14px;font-weight:400;color:var(--mute);margin:0 auto;max-width:52ch;text-wrap:balance}
+.dua h3{margin:0 0 10px;font-size:14px;color:var(--mute);font-weight:700}
+</style>
+<section class="band dua"><div class="wrap">
+  <p class="ar" dir="rtl" lang="ar">رَبِّ يَسِّرْ وَلَا تُعَسِّرْ، رَبِّ تَمِّمْ بِالْخَيْرِ</p>
+  <p class="tr">Рабби яссир ва ля ту‘ассир, Рабби таммим биль-хайр.</p>
+  <p class="ru">Господи, облегчи, не утруждай, Господи, сделай благодатным завершение этого дела.</p>
+</div></section>
 
 <style>
 .mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
